@@ -9,10 +9,7 @@ alias gconf="vim ~/.gitconfig"
 alias dotfiles="code ~/Projects/dotfiles ~/.zshrc_local ~/.ssh/config"
 
 # network
-alias sshed="sshed"
-alias dog="dog" # like a dig (dns client)
 alias gping="gping"
-alias speed="speedtest-cli"
 alias wifi-password="wifi-password"
 alias private_ip="ipconfig getifaddr en0"
 alias public_ip="curl checkip.amazonaws.com"
@@ -22,7 +19,6 @@ alias sshrm="ssh-keygen -R"
 alias scan="sudo arp-scan --interface=en0 --localnet"
 alias q="http"
 alias www="python3 -m http.server 8888"
-alias ping="grc ping"
 alias reloaddns="dscacheutil -flushcache && sudo killall -HUP mDNSResponder"
 alias wanip='dig @resolver4.opendns.com myip.opendns.com +short'
 alias wanip4='dig @resolver4.opendns.com myip.opendns.com +short -4'
@@ -59,23 +55,18 @@ alias dunm="diskutil unmountDisk"
 
 # nice
 alias fonts="fc-list"
-alias neofetch="neofetch"
 alias fd="fd"
 alias rg="rg"
 alias gla="glances"
-alias bpytop="bpytop"
 alias cat="bat"
 alias matr="cmatrix"
-alias coins="cointop"
 alias lnav="lnav"
-alias youtubedownload="youtube-dl"
 alias mas="mas" # mac os app store
 alias trash="trash" # move to trash
 alias procs="procs"
 alias fx="fx"
 alias broot="broot"
 alias cheat="cheat" # like tldr
-alias search="ag" # https://github.com/ggreer/the_silver_searcher (ag text /path/to/folder)
 alias noti="noti" # notifies when process is done (dd for example)
 alias cp="cp -v"
 alias mv="mv -v"
@@ -103,12 +94,6 @@ alias omz_update="omz update" # oh-my-zsh update version
 alias omz_reload="omz reload" # oh-my-zsh relaod session
 alias zrebuild="rm -f ~/.zcompdump; compinit"
 
-# dirs
-alias goproj="cd ~/Projects/"
-alias godesk="cd ~/Desktop/"
-alias godown="cd ~/Downloads/"
-alias gohome="cd ~"
-
 # packages
 alias brewdump="mv ~/Projects/dotfiles/Brewfile{,.back} && brew bundle dump --file ~/Projects/dotfiles/Brewfile --describe --no-vscode"
 alias brewup="brew bundle install --file ~/Projects/dotfiles/Brewfile"
@@ -126,18 +111,12 @@ alias pass="pwgen 16 1 -B -c -n -y -s -r '%~:<>{}=^|-\?().,;\/_[]+\"\`\\'"
 
 # git
 alias g="git"
-alias bit="bit"
 alias tig="tig"
-alias gitk="gitk"
 alias hub="hub"
 alias gui="gitui"
 alias lazygit="lazygit"
 alias gistf="GITHUB_TOKEN=$GITHUB_TOKEN_GISTS hub gist create --copy" # creates gist from file and copy URL
 alias gist="GITHUB_TOKEN=$GITHUB_TOKEN_GISTS hub gist create" # creates gist from file
-alias pull="git pull origin"
-alias push="git push origin"
-alias fetch="git fetch -p"
-alias add="git add ."
 
 # work
 alias ts="ssh ts"

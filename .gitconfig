@@ -32,8 +32,12 @@
     ss = stash
     v = describe --tags
     lst = log -1 HEAD --stat
-    cl = config --list
+    cf = config --list
     aliases = !git config --get-regexp 'alias.*' | colrm 1 6 | sed 's/[ ]/ = /'
+    sw = "!zsh -c 'source ~/.zshrc_fn && fzf_git_switch'"
+    reb = "!zsh -c 'source ~/.zshrc_fn && git_rebase_master'"
+    cl = "!zsh -c 'source ~/.zshrc_fn && fzf_git_clean'"
+    xlg = "!zsh -c 'source ~/.zshrc_fn && fzf_git_log'"
 [push]
     default = simple
     autoSetupRemote = true

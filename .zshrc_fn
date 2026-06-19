@@ -26,18 +26,6 @@ proxy_status() {
     ps aux | rg 9090 | rg ssh
 }
 
-fzf_alias() {
-    local selection
-    if selection=$(alias | fzf --query="$BUFFER" | sed -re 's/=.+$/ /'); then
-        BUFFER=$selection
-        eval $BUFFER
-    fi
-}
-
-fzf_git_checkout() {
-    git checkout $(git for-each-ref refs/heads/ --format='%(refname:short)' | fzf)
-}
-
 mqtt_sub() {
     local host=pubsub.homeid.gmar.by
     mosquitto_sub -h $host -t /panel/$1 -u api -p 1884 -P $MQTT_TOKEN
@@ -53,14 +41,6 @@ function xkill() {
     ps aux | fzf --height 40% --layout=reverse --prompt="Select process to kill: " | awk '{print $2}' | xargs -r sudo kill
 }
 
-function xlog() {
-    git lg | fzf --ansi --no-sort \
-        --preview 'echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % git show % --color=always' \
-        --preview-window=right:50%:wrap --height 100% \
-        --bind 'enter:execute(echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % sh -c "git show % | nvim -c \"setlocal buftype=nofile bufhidden=wipe noswapfile nowrap\" -c \"nnoremap <buffer> q :q!<CR>\" -")' \
-        --bind 'ctrl-e:execute(echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % sh -c "gh browse %")'
-}
-
 # rtunnel
 tu() {
     export RTUNNEL=$1
@@ -68,9 +48,137 @@ tu() {
 }
 
 tc() {
-    ssh -J homeid -i $HOME/.ssh/old_id_rsa pi@127.0.0.1 -p 5555 -o StrictHostKeyChecking=no 
+    ssh -J homeid -i $HOME/.ssh/old_id_rsa pi@127.0.0.1 -p 5555 -o StrictHostKeyChecking=no
 }
 
 td() {
     $HOME/Projects/homeid/rtunnel/build/rtunnel-client-darwin-amd64 -event down -vendor $RTUNNEL
+}
+
+falias_select() {
+  alias \
+    | awk -F= '{ n=$1; sub(/^[^=]*=/,""); printf "\033[36m%s\033[0m → %s\n", n, $0 }' \
+    | fzf --ansi --height 40% --reverse --nth=1 \
+    | awk '{print $1}'
+}
+falias() {
+  local name=$(falias_select)
+  [[ -n "$name" ]] && print -z "$name "
+}
+falias_widget() {
+  local name=$(falias_select)
+  [[ -n "$name" ]] && LBUFFER+="$name "
+  zle reset-prompt
+}
+
+fzf_git_switch() {
+  local branch
+  branch=$(git branch --sort=-committerdate \
+    --format='%(refname:short)' |
+    fzf --height 40% --reverse \
+        --preview 'git log --oneline --graph --color=always -20 {}' \
+        --preview-window=right:60%) || return
+  git switch "$branch"
+}
+
+git_rebase_master() {
+  local branch has_changes=0
+
+  branch=$(git branch --show-current) || return 1
+
+  # Защита от запуска на master
+  if [[ "$branch" == "master" ]]; then
+    echo "❌ Current branch is master"
+    return 1
+  fi
+
+  # Проверяем название ветки
+  if [[ "$branch" != PGW* ]]; then
+    echo "❌ Branch must start with PGW: $branch"
+    return 1
+  fi
+
+  # Есть ли незакоммиченные изменения?
+  if ! git diff --quiet ||
+     ! git diff --cached --quiet ||
+     [[ -n "$(git ls-files --others --exclude-standard)" ]]
+  then
+    echo "📦 Stashing local changes..."
+    git stash push -u -m "auto-rebase-$branch" || return 1
+    has_changes=1
+  fi
+
+  echo "⬇️ Updating master..."
+
+  git switch master &&
+  git fetch -p &&
+  git pull origin master || return 1
+
+  echo "🔄 Rebasing $branch..."
+
+  git switch "$branch" &&
+  git rebase master || return 1
+
+  if (( has_changes )); then
+    echo "📤 Restoring stashed changes..."
+    git stash pop || {
+      echo
+      echo "⚠️ Stash pop produced conflicts."
+      echo "Check: git status"
+      echo "Stash may still exist in: git stash list"
+      return 1
+    }
+  fi
+
+  echo
+  echo "✅ $branch successfully rebased onto master"
+}
+
+fzf_git_clean() {
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || {
+    echo "Not a git repository"; return 1
+  }
+
+  echo "Fetching and pruning remote-tracking refs..."
+  git fetch --prune --quiet
+
+  local current orphans
+  current=$(git symbolic-ref --short HEAD 2>/dev/null)
+
+  # local branches with no matching origin/<name> (current branch excluded),
+  # annotated with last-commit date and sorted oldest-first
+  orphans=$(git branch --format='%(refname:short)' | while read -r b; do
+    [[ "$b" == "$current" ]] && continue
+    git show-ref --verify --quiet "refs/remotes/origin/$b" && continue
+    printf '%s\t%s\t%s\n' \
+      "$(git log -1 --format='%ct' "$b")" \
+      "$b" \
+      "$(git log -1 --format='%cs (%cr)' "$b")"
+  done | sort -n | cut -f2-)
+
+  if [[ -z "$orphans" ]]; then
+    echo "No local branches without a remote counterpart 🎉"
+    return 0
+  fi
+
+  local selected
+  selected=$(echo "$orphans" | column -t -s $'\t' \
+    | fzf --multi --reverse --height 60% --ansi \
+        --header $'Tab — mark · Ctrl-A — all · Enter — delete · Esc — cancel' \
+        --bind 'ctrl-a:toggle-all' \
+        --preview 'git log --oneline --graph --color=always -20 {1}' \
+        --preview-window=right:60% \
+    | awk '{print $1}') || return 0
+
+  [[ -z "$selected" ]] && { echo "Cancelled."; return 0; }
+
+  echo "$selected" | xargs -r git branch -D
+}
+
+fzf_git_log() {
+    git lg | fzf --ansi --no-sort \
+        --preview 'echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % git show % --color=always' \
+        --preview-window=right:50%:wrap --height 100% \
+        --bind 'enter:execute(echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % sh -c "git show % | nvim -c \"setlocal buftype=nofile bufhidden=wipe noswapfile nowrap\" -c \"nnoremap <buffer> q :q!<CR>\" -")' \
+        --bind 'ctrl-e:execute(echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % sh -c "gh browse %")'
 }
