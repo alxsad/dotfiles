@@ -164,5 +164,5 @@ alias ws="sudo wg"
 alias fth='cd ~/Projects/finteqhub/fth && go run ./cmd/fth/'
 
 # ai
-alias qqq='CLAUDE_CONFIG_DIR=~/.claude-personal claude -p --model claude-sonnet-4-6 --output-format text'
+alias qqq='CLAUDE_CONFIG_DIR=~/.claude-personal claude -p --model claude-sonnet-4-8 --output-format text'
 alias ccc='CLAUDE_CONFIG_DIR=~/.claude-personal claude'

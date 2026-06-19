@@ -1,11 +1,8 @@
-tap "alxsad/ipmon"
-tap "dbcli/tap"
-tap "homebrew/bundle"
-tap "homebrew/core"
-tap "homebrew/services"
-tap "minio/stable"
-tap "mykolaharmash/git-jump"
-tap "umputun/apps"
+tap "alxsad/ipmon", trusted: true
+tap "dbcli/tap", trusted: true
+tap "hashicorp/tap"
+tap "minio/stable", trusted: true
+tap "umputun/apps", trusted: true
 # Command-line interface for SQLite
 brew "sqlite"
 # Display directories as trees (with optional color/HTML output)
@@ -26,18 +23,6 @@ brew "bandwhich"
 brew "libgit2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
-# Distributed Code Component Manager
-brew "bit"
-# Bit is a modern Git CLI
-brew "bit-git", link: false
-# Outputs current CPU temperature for OSX
-brew "osx-cpu-temp"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.11"
-# Linux/OSX/FreeBSD resource monitor
-brew "bpytop"
 # New way to see and navigate directory trees
 brew "broot"
 # Core application library for C
@@ -52,8 +37,6 @@ brew "cheat"
 brew "clang-format"
 # Console Matrix
 brew "cmatrix"
-# Interactive terminal based UI application for tracking cryptocurrencies
-brew "cointop"
 # Linux virtual machines
 brew "lima"
 # Container runtimes on MacOS (and Linux) with minimal setup
@@ -80,20 +63,16 @@ brew "docker"
 brew "docker-buildx"
 # Isolated development environments using Docker
 brew "docker-compose"
-# Command-line DNS client
-brew "dog"
-# Command-line client for the Drone continuous integration server
-brew "drone-cli"
 # Disk Usage/Free Utility - a better 'df' alternative
 brew "duf"
 # More intuitive version of du in rust
 brew "dust"
-# Text to speech, software speech synthesizer
-brew "espeak"
 # Key value store for shared configuration and service discovery
 brew "etcd"
 # Modern, maintained replacement for ls
 brew "eza"
+# Like neofetch, but much faster because written mostly in C
+brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
@@ -136,8 +115,6 @@ brew "goreleaser"
 brew "gping"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
-# Colorize logfiles and command output
-brew "grc"
 # World's fastest and most advanced password recovery utility
 brew "hashcat"
 # Kubernetes package manager
@@ -206,8 +183,6 @@ brew "midnight-commander"
 brew "minikube"
 # Message broker implementing the MQTT protocol
 brew "mosquitto"
-# UNIX movie player
-brew "mplayer"
 # Mongrel of mail user agents (part elm, pine, mush, mh, etc.)
 brew "mutt"
 # Protocol buffers (Google's data interchange format)
@@ -226,10 +201,10 @@ brew "nasm"
 brew "navi"
 # NCurses Disk Usage
 brew "ncdu"
-# Fast, highly customisable system info script
-brew "neofetch"
 # Port scanning utility for large networks
 brew "nmap"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Trigger notifications when a process completes
 brew "noti"
 # Tools for one-time password authentication systems
@@ -238,6 +213,8 @@ brew "oath-toolkit"
 brew "openjdk@11"
 # SSL/TLS VPN implementing OSI layer 2 or 3 secure network extension
 brew "openvpn"
+# Outputs current CPU temperature for OSX
+brew "osx-cpu-temp"
 # Highly capable, feature-rich programming language
 brew "perl"
 # CLI for Postgres with auto-completion and syntax highlighting
@@ -261,7 +238,7 @@ brew "pwgen"
 # Python version management
 brew "pyenv"
 # Interpreted, interactive, object-oriented programming language
-brew "python@3.9"
+brew "python@3.11"
 # Persistent key-value database, with built-in net interface
 brew "redis"
 # Search tool like grep and The Silver Searcher
@@ -272,26 +249,20 @@ brew "rustscan"
 brew "scc"
 # Prettier way to inspect network connections
 brew "snitch"
-# Command-line interface for https://speedtest.net bandwidth tests
-brew "speedtest-cli"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Generate clients, server stubs, and docs from an OpenAPI spec
 brew "swagger-codegen"
 # User interface to the TELNET protocol
 brew "telnet"
-# Code-search similar to ack
-brew "the_silver_searcher"
 # Text interface for Git repositories
 brew "tig"
-# Simplified and community-driven man pages
-brew "tldr"
+# Official tldr client written in Rust
+brew "tlrc"
 # CLI tool that moves files or folder to the trash
 brew "trash", link: true
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
-# Secures, stores, and tightly controls access to secrets
-brew "vault"
 # Vi 'workalike' with many additional features
 brew "vim"
 # Executes a program periodically, showing output fullscreen
@@ -304,8 +275,6 @@ brew "wifi-password"
 brew "wireguard-tools"
 # JavaScript package manager
 brew "yarn"
-# Download YouTube videos from the command-line
-brew "youtube-dl"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # Feature-rich command-line audio/video downloader
@@ -318,16 +287,10 @@ brew "zoxide"
 brew "zsh-completions"
 # zero dependency ip address monitoring
 brew "alxsad/ipmon/ipmon"
-# Git branches helper: interactive UI and fuzzy-serach for Git branches
-brew "mykolaharmash/git-jump/git-jump"
+# Vault
+brew "hashicorp/tap/vault", trusted: true
 # weblist is a self-hosted web service to access local files and folders
 brew "umputun/apps/weblist"
-# Menu item for starting and stopping homebrew services
-cask "brewservicesmenubar"
-# OpenAI's official ChatGPT desktop app
-cask "chatgpt"
-# Terminal-based AI coding assistant
-cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Web browser
@@ -336,6 +299,8 @@ cask "font-fira-code-nerd-font"
 cask "font-hack-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Menu bar manager
+cask "jordanbaird-ice"
 # File system integration
 cask "macfuse"
 # Create mock APIs in seconds
@@ -344,6 +309,8 @@ cask "mockoon"
 cask "ngrok"
 # Client program for the OpenVPN Access Server
 cask "openvpn-connect"
+# Native GUI for Apple Containers
+cask "orchard"
 # Collaboration platform for API development
 cask "postman"
 # Team communication and collaboration software
@@ -352,6 +319,10 @@ cask "slack"
 cask "spotify"
 # System monitor for the menu bar
 cask "stats"
+# Window manager
+cask "tiles"
+# Free and open-source OpenVPN client
+cask "tunnelblick"
 # Open-source code editor
 cask "visual-studio-code"
 # Multimedia player
@@ -359,7 +330,9 @@ cask "vlc"
 mas "AdGuard Mini", id: 1440147259
 mas "Bitwarden", id: 1352778147
 mas "Elmedia Video Player", id: 1044549675
+mas "GarageBand", id: 682658836
 mas "Hand Mirror", id: 1502839586
+mas "iMovie", id: 408981434
 mas "Infuse", id: 1136220934
 mas "IPTV Expert", id: 1641944027
 mas "Keynote", id: 409183694
@@ -376,6 +349,53 @@ mas "Ultra Wifi", id: 1664371307
 mas "Windows App", id: 1295203466
 mas "WireGuard", id: 1451685025
 mas "Xcode", id: 497799835
+vscode "alefragnani.bookmarks"
+vscode "alefragnani.project-manager"
+vscode "bmewburn.vscode-intelephense-client"
+vscode "coolbear.systemd-unit-file"
+vscode "docker.docker"
+vscode "donjayamanne.githistory"
+vscode "editorconfig.editorconfig"
+vscode "george-alisson.html-preview-vscode"
+vscode "golang.go"
+vscode "humao.rest-client"
+vscode "jacobpfeifer.pfeifer-hurl"
+vscode "johnpapa.vscode-peacock"
+vscode "junstyle.php-cs-fixer"
+vscode "k--kato.intellij-idea-keybindings"
+vscode "liuchao.go-struct-tag"
+vscode "marabesi.php-import-checker"
+vscode "mhutchie.git-graph"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode-remote.remote-ssh"
+vscode "ms-vscode-remote.remote-ssh-edit"
+vscode "ms-vscode.hexeditor"
+vscode "ms-vscode.makefile-tools"
+vscode "ms-vscode.remote-explorer"
+vscode "pkief.material-icon-theme"
+vscode "premparihar.gotestexplorer"
+vscode "rangav.vscode-thunder-client"
+vscode "redhat.java"
+vscode "seripap.vscode-memory"
+vscode "sleistner.vscode-fileutils"
+vscode "vscjava.migrate-java-to-azure"
+vscode "vscjava.vscode-gradle"
+vscode "vscjava.vscode-java-debug"
+vscode "vscjava.vscode-java-dependency"
+vscode "vscjava.vscode-java-pack"
+vscode "vscjava.vscode-java-test"
+vscode "vscjava.vscode-java-upgrade"
+vscode "vscjava.vscode-maven"
+vscode "waderyan.gitblame"
+vscode "whatwedo.twig"
+vscode "xdebug.php-debug"
+vscode "xdebug.php-pack"
 go "pgw.dev/lib/fbk/contract-gen/cmd/contract-gen"
 go "github.com/go-delve/delve/cmd/dlv"
 go "github.com/mikekonan/go-oas3"
@@ -402,3 +422,7 @@ go "pgw.dev/ops/swiss-knife/v4"
 go "go.k6.io/xk6/cmd/xk6"
 go "github.com/traefik/yaegi/cmd/yaegi"
 go "github.com/mikefarah/yq/v4"
+npm "csv-validator"
+npm "fkill-cli"
+npm "redoc-cli"
+npm "tiny-tts"

@@ -8,7 +8,7 @@ export EDITOR="vim"
 export GIT_EDITOR="vim"
 export HOMEBREW_NO_ANALYTICS=1
 
-neofetch
+fastfetch
 
 # local zshrc
 if [[ -f $HOME/.zshrc_local ]]; then
