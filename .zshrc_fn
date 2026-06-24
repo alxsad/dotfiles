@@ -175,8 +175,52 @@ fzf_git_clean() {
   echo "$selected" | xargs -r git branch -D
 }
 
+git_pr_done() {
+  local branch default
+
+  branch=$(git branch --show-current) || return 1
+  if [[ -z "$branch" ]]; then
+    echo "❌ Detached HEAD — no current branch"
+    return 1
+  fi
+
+  # Default branch from origin/HEAD (master / main / develop)
+  default=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
+  if [[ -z "$default" ]]; then
+    git remote set-head origin -a >/dev/null 2>&1
+    default=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
+  fi
+  default=${default#origin/}
+  default=${default:-master}
+
+  if [[ "$branch" == "$default" ]]; then
+    echo "❌ Already on the default branch ($default)"
+    return 1
+  fi
+
+  echo "⬇️ Switching to $default and updating..."
+  git switch "$default" &&
+  git fetch -p &&
+  git pull --ff-only || return 1
+
+  # GitHub deletes the remote branch when a PR is merged. If origin/<branch>
+  # is gone after fetch -p, the PR is merged and the branch is safe to drop.
+  if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+    echo
+    echo "⚠️ origin/$branch still exists — PR may not be merged yet."
+    printf "Force-delete local branch %s anyway? [y/N] " "$branch"
+    read -r reply
+    [[ "$reply" == [yY] ]] || { echo "Kept $branch."; return 0; }
+  fi
+
+  git branch -D "$branch" || return 1
+
+  echo
+  echo "✅ Branch $branch deleted, now on $default"
+}
+
 fzf_git_log() {
-    git lg | fzf --ansi --no-sort \
+    git log --graph --color --pretty=format:'%C(red)%h%C(reset) -%C(yellow)%d%C(reset) %s %C(green)(%cr) %C(bold blue)<%an>%C(reset)' -- | fzf --ansi --no-sort \
         --preview 'echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % git show % --color=always' \
         --preview-window=right:50%:wrap --height 100% \
         --bind 'enter:execute(echo {} | grep -o "[a-f0-9]\{7\}" | head -1 | xargs -I % sh -c "git show % | nvim -c \"setlocal buftype=nofile bufhidden=wipe noswapfile nowrap\" -c \"nnoremap <buffer> q :q!<CR>\" -")' \

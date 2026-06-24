@@ -4,7 +4,6 @@
 [color]
     ui = true
 [alias]
-    lg = log --graph --color --pretty=format:'%C(red)%h%C(reset) -%C(yellow)%d%C(reset) %s %C(green)(%cr) %C(bold blue)<%an>%C(reset)' --
     co = checkout
     cob = checkout -b
     ci = commit
@@ -37,7 +36,8 @@
     sw = "!zsh -c 'source ~/.zshrc_fn && fzf_git_switch'"
     reb = "!zsh -c 'source ~/.zshrc_fn && git_rebase_master'"
     cl = "!zsh -c 'source ~/.zshrc_fn && fzf_git_clean'"
-    xlg = "!zsh -c 'source ~/.zshrc_fn && fzf_git_log'"
+    del = "!zsh -c 'source ~/.zshrc_fn && git_pr_done'"
+    lg = "!zsh -c 'source ~/.zshrc_fn && fzf_git_log'"
 [push]
     default = simple
     autoSetupRemote = true
