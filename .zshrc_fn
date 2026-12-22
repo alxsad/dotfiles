@@ -26,6 +26,93 @@ proxy_status() {
     ps aux | rg 9090 | rg ssh
 }
 
+# Hikvision NVR + cameras behind the berezhok router (via vpn → WireGuard peer 10.0.0.6).
+# Each device 192.168.1.N:80 is forwarded to localhost:(8000+N). Run `cams` for help.
+CAMS_SOCK="$HOME/.ssh/cams.sock"
+CAMS_DEVICES=(100:NVR 101:Колодец 102:Туалет 103:Погреб 104:Поляна)
+
+_cams_master_alive() {
+    ssh -S "$CAMS_SOCK" -O check vpn 2>/dev/null
+}
+
+_cams_links() {
+    local d n mark
+    for d in $CAMS_DEVICES; do
+        n=${d%%:*}
+        if curl -s -m 3 -o /dev/null "http://localhost:$((8000 + n))/"; then mark="✓"; else mark="✗"; fi
+        printf '  %s %-8s 192.168.1.%-4s http://localhost:%s\n' "$mark" "${d#*:}" "$n" "$((8000 + n))"
+    done
+}
+
+cams_up() {
+    if _cams_master_alive; then
+        # The ssh master can outlive a dropped connection for a while: probe through the tunnel.
+        if curl -s -m 5 -o /dev/null "http://localhost:8100/"; then
+            echo "Cams tunnel is already up:"
+            _cams_links
+            return 0
+        fi
+        echo "Cams tunnel is stale, restarting..."
+        ssh -S "$CAMS_SOCK" -O exit vpn 2>/dev/null
+        local i
+        for i in {1..10}; do
+            lsof -nP -iTCP:8100 -sTCP:LISTEN >/dev/null 2>&1 || break
+            sleep 0.3
+        done
+    fi
+    rm -f "$CAMS_SOCK"   # stale socket left by a killed master
+
+    local fwd=() d n
+    for d in $CAMS_DEVICES; do
+        n=${d%%:*}
+        fwd+=(-L "127.0.0.1:$((8000 + n)):192.168.1.$n:80")
+    done
+    ssh -f -N -M -S "$CAMS_SOCK" \
+        -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+        "${fwd[@]}" vpn || return 1
+    echo "Cams tunnel up:"
+    _cams_links
+}
+
+cams_down() {
+    if ssh -S "$CAMS_SOCK" -O exit vpn 2>/dev/null; then
+        echo "Cams tunnel down."
+    else
+        echo "Cams tunnel is not running."
+    fi
+    rm -f "$CAMS_SOCK"
+}
+
+cams_status() {
+    if _cams_master_alive; then
+        echo "Cams tunnel is up:"
+        _cams_links
+    else
+        echo "Cams tunnel is not running. Start it with: cams_up"
+    fi
+}
+
+cams() {
+    case "$1" in
+        up|down|status) "cams_$1" ;;
+        *) cat <<'EOF'
+cams — SSH tunnel to the Hikvision NVR and cameras at berezhok (via vpn → 10.0.0.6)
+
+  cams_up       start the tunnel and print links (safe to rerun: restarts a dropped tunnel)
+  cams_down     stop the tunnel
+  cams_status   show tunnel state and per-device reachability
+  cams up | down | status   same as above
+
+  NVR   192.168.1.100  → http://localhost:8100
+  cam1  192.168.1.101  → http://localhost:8101
+  cam2  192.168.1.102  → http://localhost:8102
+  cam3  192.168.1.103  → http://localhost:8103
+  cam4  192.168.1.104  → http://localhost:8104
+EOF
+        ;;
+    esac
+}
+
 mqtt_sub() {
     local host=pubsub.homeid.gmar.by
     mosquitto_sub -h $host -t /panel/$1 -u api -p 1884 -P $MQTT_TOKEN

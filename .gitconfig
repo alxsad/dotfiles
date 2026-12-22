@@ -70,3 +70,6 @@
 
 [includeIf "gitdir:~/Projects/finteqhub/"]
     path = ~/.gitconfig-finteqhub
+[fth]
+	domain = customer-management
+	role = developer
