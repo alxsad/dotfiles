@@ -83,7 +83,7 @@ alias omz_reload="omz reload" # oh-my-zsh relaod session
 alias zrebuild="rm -f ~/.zcompdump; compinit"
 
 # packages
-alias brewdump="brew bundle dump --force --file ~/Projects/dotfiles/Brewfile --no-vscode --no-mas" # overwrite Brewfile with installed packages (backup is git)
+alias brewdump="brew bundle dump --force --file ~/Projects/dotfiles/Brewfile --no-vscode --no-mas --no-go" # overwrite Brewfile with installed packages (backup is git)
 alias brewup="brew bundle install --no-upgrade --file ~/Projects/dotfiles/Brewfile" # install missing packages from Brewfile, without upgrading
 alias brewcheck="brew bundle check --no-upgrade --verbose --file ~/Projects/dotfiles/Brewfile" # what is in Brewfile but not installed
 alias brewextra="brew bundle cleanup --file ~/Projects/dotfiles/Brewfile </dev/null" # what is installed but not in Brewfile (only shows, never removes)

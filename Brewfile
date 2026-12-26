@@ -182,8 +182,3 @@ cask "font-fira-code-nerd-font"
 cask "font-hack-nerd-font"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
-go "github.com/go-delve/delve/cmd/dlv"
-go "golang.org/x/tools/cmd/goimports"
-go "golang.org/x/tools/gopls"
-go "gotest.tools/gotestsum"
-go "go.uber.org/mock/mockgen"
