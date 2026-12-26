@@ -10,7 +10,7 @@ alias dotfiles="code ~/Projects/dotfiles ~/.zshrc_local ~/.ssh/config"
 
 # network
 alias gping="gping"
-alias wifi-password="wifi-password"
+alias wifi-password="security find-generic-password -wa" # wifi-password "<network name>"
 alias private_ip="ipconfig getifaddr en0"
 alias public_ip="curl checkip.amazonaws.com"
 alias proxy_ip="ALL_PROXY=socks5h://127.0.0.1:9090 curl checkip.amazonaws.com"
@@ -29,8 +29,6 @@ alias wfinfo="sudo wdutil info"
 # docker
 alias d="docker"
 alias lzd="lazydocker"
-alias k="kubectl"
-alias h="helm"
 alias ctop="ctop"
 alias dive="dive"
 alias docker_start="open -a Docker"
@@ -38,17 +36,9 @@ alias docker_stop="osascript -e 'quit app \"Docker\"'"
 alias dps='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}"'
 alias dpsp='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Ports}}"'
 alias dstat="docker system df -v"
-alias pods="watch -n 1 kubectl get pods --all-namespaces"
-
-# colima
-alias c="colima"
-alias colima_hid="colima start --profile homeid --cpu 8 --memory 10 --disk 100 --vm-type=vz --vz-rosetta --runtime docker --mount-type=virtiofs"
-alias colima_ss="colima start --profile finteqhub --cpu 8 --memory 10 --disk 100 --vm-type=vz --vz-rosetta --runtime docker --mount-type=virtiofs --network-address"
-alias colima_res="colima stop -f finteqhub && colima start --profile finteqhub --cpu 8 --memory 10 --disk 100 --vm-type=vz --vz-rosetta --runtime docker --mount-type=virtiofs --network-address"
 
 # disk
 alias ncdu="ncdu"
-alias gdu="gdu"
 alias duf="duf"
 alias dlist="diskutil list"
 alias dunm="diskutil unmountDisk"
@@ -61,12 +51,10 @@ alias gla="glances"
 alias cat="bat"
 alias matr="cmatrix"
 alias lnav="lnav"
-alias mas="mas" # mac os app store
 alias trash="trash" # move to trash
 alias procs="procs"
 alias fx="fx"
 alias broot="broot"
-alias cheat="cheat" # like tldr
 alias noti="noti" # notifies when process is done (dd for example)
 alias cp="cp -v"
 alias mv="mv -v"
@@ -95,10 +83,11 @@ alias omz_reload="omz reload" # oh-my-zsh relaod session
 alias zrebuild="rm -f ~/.zcompdump; compinit"
 
 # packages
-alias brewdump="mv ~/Projects/dotfiles/Brewfile{,.back} && brew bundle dump --file ~/Projects/dotfiles/Brewfile --describe --no-vscode"
-alias brewup="brew bundle install --file ~/Projects/dotfiles/Brewfile"
-alias brewcheck="brew bundle check --file ~/Projects/dotfiles/Brewfile --verbose" # is all installed from Brewfile
-alias brewclean="brew bundle cleanup --file ~/Projects/dotfiles/Brewfile" # what installed out of Brewfile
+alias brewdump="brew bundle dump --force --file ~/Projects/dotfiles/Brewfile --no-vscode --no-mas" # overwrite Brewfile with installed packages (backup is git)
+alias brewup="brew bundle install --no-upgrade --file ~/Projects/dotfiles/Brewfile" # install missing packages from Brewfile, without upgrading
+alias brewcheck="brew bundle check --no-upgrade --verbose --file ~/Projects/dotfiles/Brewfile" # what is in Brewfile but not installed
+alias brewextra="brew bundle cleanup --file ~/Projects/dotfiles/Brewfile </dev/null" # what is installed but not in Brewfile (only shows, never removes)
+alias brewclean="brew bundle cleanup --file ~/Projects/dotfiles/Brewfile" # same as brewextra, but offers to UNINSTALL it
 
 # passwords
 alias pwgen16="pwgen -s 16 1"
@@ -111,9 +100,7 @@ alias pass="pwgen 16 1 -B -c -n -y -s -r '%~:<>{}=^|-\?().,;\/_[]+\"\`\\'"
 
 # git
 alias g="git"
-alias tig="tig"
 alias hub="hub"
-alias gui="gitui"
 alias lazygit="lazygit"
 alias gistf="GITHUB_TOKEN=$GITHUB_TOKEN_GISTS hub gist create --copy" # creates gist from file and copy URL
 alias gist="GITHUB_TOKEN=$GITHUB_TOKEN_GISTS hub gist create" # creates gist from file

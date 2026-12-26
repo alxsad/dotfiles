@@ -25,12 +25,8 @@ source $HOME/.zshrc_alias
 source $HOME/.zshrc_fn
 
 # variables
-export JAVA14="$(/usr/libexec/java_home -v 14)"
-export JAVA_HOME="$JAVA14"
-export JAVA_BIN="$JAVA_HOME/bin"
 export GOPATH=$(go env GOPATH)
 export PATH=$GOPATH/bin:$PATH
-export PATH="$JAVA_BIN:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.bin:$PATH"
 

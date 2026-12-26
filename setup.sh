@@ -10,7 +10,6 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:
 
 files=(
     .gitconfig
-    .gitmodules
     .vimrc
     .zshrc
     .zshrc_alias
@@ -25,10 +24,10 @@ do
     ln -sf $DIR/$file $HOME/$file
 done
 
-mkdir $HOME/.bin || true
-ln -sf $DIR/.bin/totp $HOME/.bin/totp
-ln -sf $DIR/.bin/newtotp $HOME/.bin/newtotp
+mkdir -p $HOME/.bin
+ln -sf $DIR/.bin/t $HOME/.bin/t
 
+mkdir -p $HOME/.config
 ln -sf $DIR/starship.toml $HOME/.config/starship.toml
 
 echo "Done!"

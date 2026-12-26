@@ -6,3 +6,4 @@
 3. Run `setup.sh`
 3. Run `zrel && brewup`
 4. Launch vim and run `:PluginInstall`
+5. Install UI apps from [APPS.md](APPS.md)
