@@ -2,7 +2,7 @@ ZSH_DISABLE_COMPFIX=true
 export ZSH=$HOME/.oh-my-zsh
 ZSH_THEME="robbyrussell"
 DISABLE_AUTO_UPDATE="true"
-plugins=(brew docker encode64 urltools sudo zsh-autosuggestions zsh-syntax-highlighting catimg colored-man-pages jsontools nmap httpie genpass aliases alias-finder)
+plugins=(docker encode64 urltools sudo zsh-autosuggestions zsh-syntax-highlighting catimg colored-man-pages jsontools nmap httpie genpass aliases alias-finder)
 source $ZSH/oh-my-zsh.sh
 export EDITOR="vim"
 export GIT_EDITOR="vim"
